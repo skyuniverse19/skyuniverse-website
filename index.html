@@ -1,117 +1,373 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SkyUniverse Technologies offers Google Sheets automation, Apps Script solutions, website development, mobile app development, school management and business automation.">
-  <meta name="theme-color" content="#075bd8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>SkyUniverse Technologies | Smart Digital Solutions</title>
-  <link rel="icon" type="image/png" href="assets/skyuniverse-su-icon.png">
-  <link rel="stylesheet" href="style.css">
+
+  <meta name="description" content="SkyUniverse Technologies provides Google Sheets automation, Apps Script solutions, school management systems and website development.">
+
+  <link rel="icon" href="assets/skyuniverse-su-icon.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #17243b;
+      background: #f7faff;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      padding: 12px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px #00000012;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand img {
+      width: 190px;
+      max-height: 65px;
+      object-fit: contain;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #142c55;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      background: #0877d8;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 8px 5px;
+    }
+
+    .btn.whatsapp {
+      background: #159b50;
+    }
+
+    .hero {
+      padding: 55px 6%;
+      text-align: center;
+      background: linear-gradient(135deg, #e9f5ff, #ffffff);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      color: #063d83;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: 12px auto;
+      font-size: 18px;
+    }
+
+    .banner {
+      max-width: 1100px;
+      width: 100%;
+      margin: 30px auto 0;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px #12345b20;
+    }
+
+    section {
+      padding: 65px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      color: #073d80;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 35px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 26px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #12345b12;
+      border: 1px solid #e5edf8;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #12345b20;
+    }
+
+    .service-card .emoji {
+      font-size: 35px;
+    }
+
+    .service-card h3 {
+      color: #0752a2;
+      margin: 10px 0;
+    }
+
+    .about {
+      background: #eaf4ff;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 850px;
+      margin: 15px auto;
+      font-size: 17px;
+    }
+
+    .contact {
+      text-align: center;
+      background: white;
+    }
+
+    .contact-box {
+      max-width: 650px;
+      margin: auto;
+      background: #f1f7ff;
+      padding: 30px;
+      border-radius: 18px;
+    }
+
+    .contact-box p {
+      margin: 12px;
+      font-size: 17px;
+    }
+
+    footer {
+      background: #082d63;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media(max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      section {
+        padding: 45px 5%;
+      }
+
+      .hero {
+        padding: 40px 5%;
+      }
+
+      .banner {
+        border-radius: 10px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="SkyUniverse Technologies home">
-      <img class="brand-icon" src="assets/skyuniverse-su-icon.png" alt="SkyUniverse SU logo">
-      <img class="brand-wordmark" src="assets/skyuniverse-wordmark.png" alt="SkyUniverse">
+
+<header>
+  <a class="brand" href="#home">
+    <img src="assets/skyuniverse-wordmark.png"
+         alt="SkyUniverse Technologies">
+  </a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero" id="home">
+    <h1>Smart Digital Solutions<br>for a Better Future</h1>
+
+    <p>
+      We help schools, coaching institutes and businesses
+      simplify their work through smart technology,
+      automation and modern websites.
+    </p>
+
+    <a class="btn whatsapp"
+       href="https://wa.me/917379322002"
+       target="_blank">
+       WhatsApp Us
     </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">SKYUNIVERSE TECHNOLOGIES</p>
-        <h1>Smart Digital Solutions for a <span>Better Future.</span></h1>
-        <p class="intro">We help schools, coaching institutes and businesses save time with practical, easy-to-use digital solutions.</p>
-        <div class="actions">
-          <a class="btn primary" href="#services">Explore Services</a>
-          <a class="btn secondary" href="#contact">Get in Touch</a>
-        </div>
-      </div>
-      <div class="hero-mark">
-        <img src="assets/skyuniverse-circular-logo.png" alt="SkyUniverse Technologies complete brand logo">
-      </div>
-    </section>
+    <a class="btn" href="#services">Explore Services</a>
 
-    <section class="brand-banner" aria-label="SkyUniverse Technologies brand and services">
-      <img src="assets/skyuniverse-brand-banner.png" alt="SkyUniverse Technologies — Smart Digital Solutions for a Better Future. Google Sheets Automation, Apps Script, Website Development, Mobile App Development, School Management Solutions, Business Automation and IT Solutions.">
-    </section>
+    <img class="banner"
+         src="assets/school-coaching-banner.png"
+         alt="SkyUniverse School and Coaching Digital Solutions">
+  </section>
 
-    <section class="section about" id="about">
-      <div class="section-heading">
-        <p class="eyebrow">WHO WE ARE</p>
-        <h2>Technology that makes work simpler.</h2>
-      </div>
-      <div class="about-content">
-        <img src="assets/skyuniverse-circular-logo.png" alt="SkyUniverse Technologies logo" loading="lazy">
-        <p>SkyUniverse Technologies creates practical digital tools that make everyday work easier. From spreadsheet automation to websites and management systems, our focus is on useful solutions, clear communication and dependable support.</p>
-      </div>
-    </section>
+  <section id="services">
+    <h2 class="section-title">Our Digital Services</h2>
+    <p class="section-subtitle">
+      Practical and affordable solutions for your institution and business.
+    </p>
 
-    <section class="section services" id="services">
-      <div class="section-heading">
-        <p class="eyebrow">WHAT WE DO</p>
-        <h2>Our Services</h2>
-        <p>Digital support designed around your real-world needs.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card"><div class="service-icon">▦</div><h3>Google Sheets Automation</h3><p>Smart spreadsheets, formulas, dashboards and automated reports.</p></article>
-        <article class="service-card"><div class="service-icon">&lt;/&gt;</div><h3>Custom Apps Script</h3><p>Custom workflows that reduce repetitive tasks in Google Workspace.</p></article>
-        <article class="service-card"><div class="service-icon">⌘</div><h3>Website Development</h3><p>Responsive, modern websites for institutions and small businesses.</p></article>
-        <article class="service-card"><div class="service-icon">▣</div><h3>Mobile App Development</h3><p>Simple and useful app experiences for everyday requirements.</p></article>
-        <article class="service-card"><div class="service-icon">▤</div><h3>School Management Solutions</h3><p>Student records, attendance, fees and school administration systems.</p></article>
-        <article class="service-card"><div class="service-icon">⚙</div><h3>Business Automation</h3><p>Organized digital processes that help your business work efficiently.</p></article>
-        <article class="service-card"><div class="service-icon">☁</div><h3>IT &amp; Digital Solutions</h3><p>Helpful technology solutions tailored to your needs.</p></article>
-      </div>
-    </section>
+    <div class="services">
 
-    <section class="trust-strip" aria-label="Our commitments">
-      <span>✓ Save Time</span><span>↗ Increase Productivity</span><span>◇ Reliable &amp; Secure</span><span>♡ Dedicated Support</span>
-    </section>
-
-    <section class="cta-band">
-      <p class="eyebrow">LET'S BUILD SOMETHING USEFUL</p>
-      <h2>Have an idea or a task to automate?</h2>
-      <a class="btn light" href="#contact">Talk to Us</a>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="section-heading">
-        <p class="eyebrow">CONTACT</p>
-        <h2>Let's discuss your project.</h2>
-        <p>Tell us what you need. We'll be happy to hear from you.</p>
+      <div class="service-card">
+        <div class="emoji">📊</div>
+        <h3>Google Sheets Automation</h3>
+        <p>Automated spreadsheets, reports, dashboards and data management.</p>
       </div>
-      <div class="contact-panel">
-        <div class="contact-item">
-          <span class="contact-label">Email</span>
-          <a href="mailto:skyuniverse19@gmail.com">skyuniverse19@gmail.com</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-label">WhatsApp</span>
-          <a href="https://wa.me/917379322002" target="_blank" rel="noopener">+91 73793 22002</a>
-        </div>
-        <div class="contact-item">
-          <span class="contact-label">Location</span>
-          <p>Harraiya, Basti, Uttar Pradesh, India</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn primary" href="mailto:skyuniverse19@gmail.com?subject=Project%20Enquiry%20-%20SkyUniverse">Send an Email</a>
-          <a class="btn whatsapp" href="https://wa.me/917379322002?text=Hello%20SkyUniverse%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <a class="whatsapp-float" href="https://wa.me/917379322002?text=Hello%20SkyUniverse%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with SkyUniverse on WhatsApp">WhatsApp Us</a>
-  <footer>
-    <a class="footer-brand" href="#home"><img src="assets/skyuniverse-su-icon.png" alt="" loading="lazy">SkyUniverse Technologies</a>
-    <span>© <span id="year"></span> SkyUniverse Technologies. All rights reserved.</span>
-    <a href="mailto:skyuniverse19@gmail.com">skyuniverse19@gmail.com</a>
-  </footer>
-  <script src="script.js"></script>
+      <div class="service-card">
+        <div class="emoji">⚙️</div>
+        <h3>Custom Apps Script</h3>
+        <p>Custom Google Apps Script tools to reduce repetitive work.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="emoji">🎓</div>
+        <h3>School Management Solutions</h3>
+        <p>Student database, attendance, fee management and digital receipts.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="emoji">💻</div>
+        <h3>Website Development</h3>
+        <p>Modern, responsive websites for schools, coaching and businesses.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="emoji">📱</div>
+        <h3>Mobile App Development</h3>
+        <p>Digital application solutions for institutions and businesses.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="emoji">📈</div>
+        <h3>Business Automation</h3>
+        <p>Organize daily operations, records and business reporting.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2 class="section-title">About SkyUniverse Technologies</h2>
+
+    <p>
+      SkyUniverse Technologies is focused on providing smart,
+      reliable and practical digital solutions. We aim to help
+      educational institutions and businesses save time,
+      improve productivity and manage their work efficiently.
+    </p>
+
+    <p><strong>Smart Digital Solutions for a Better Future.</strong></p>
+
+    <img src="assets/skyuniverse-circular-logo.png"
+         alt="SkyUniverse Logo"
+         width="150"
+         style="margin-top:20px; max-width:100%;">
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Work Together</h2>
+
+    <p class="section-subtitle">
+      Have a project or need a digital solution? Contact us.
+    </p>
+
+    <div class="contact-box">
+      <p><strong>SkyUniverse Technologies</strong></p>
+
+      <p>
+        📧 Email:
+        <a href="mailto:skyuniverse19@gmail.com">
+          skyuniverse19@gmail.com
+        </a>
+      </p>
+
+      <p>
+        📞 Phone: 7379322002
+      </p>
+
+      <a class="btn whatsapp"
+         href="https://wa.me/917379322002"
+         target="_blank">
+         Chat on WhatsApp
+      </a>
+
+      <a class="btn"
+         href="mailto:skyuniverse19@gmail.com">
+         Send Email
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> SkyUniverse Technologies. All Rights Reserved.</p>
+  <p>Smart Digital Solutions for a Better Future</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
 </body>
 </html>
