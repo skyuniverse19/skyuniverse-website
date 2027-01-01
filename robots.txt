@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skyuniverse19.github.io/skyuniverse-website/sitemap.xml
