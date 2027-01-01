@@ -111,3 +111,35 @@ footer>a:last-child{color:#b8d7ff}
     border-radius: 10px;
   }
 }
+/* School & Coaching Banner Center Fix */
+
+body main .school-coaching-banner {
+    width: calc(100% - 40px) !important;
+    max-width: 1100px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    display: block !important;
+    position: relative;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+body main .school-coaching-banner img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+    body main .school-coaching-banner {
+        width: calc(100% - 24px) !important;
+    }
+}
