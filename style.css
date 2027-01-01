@@ -81,3 +81,29 @@ footer>a:last-child{color:#b8d7ff}
  .trust-strip span{border-right:0;border-bottom:1px solid #ffffff40}
  footer{flex-direction:column;text-align:center}
 }
+.school-coaching-banner {
+  width: 100%;
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 20px;
+  overflow: hidden;
+}
+
+.school-coaching-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+@media (max-width: 600px) {
+  .school-coaching-banner {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  .school-coaching-banner img {
+    border-radius: 10px;
+  }
+}
