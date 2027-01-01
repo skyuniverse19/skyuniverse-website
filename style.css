@@ -83,27 +83,31 @@ footer>a:last-child{color:#b8d7ff}
 }
 .school-coaching-banner {
   width: 100%;
-  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin: 35px auto;
   padding: 0 20px;
-  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .school-coaching-banner img {
   display: block;
   width: 100%;
+  max-width: 900px;
   height: auto;
+  margin: 0 auto;
   object-fit: contain;
   border-radius: 16px;
 }
-
 @media (max-width: 600px) {
   .school-coaching-banner {
-    margin: 20px auto;
     padding: 0 12px;
+    margin: 20px auto;
   }
 
   .school-coaching-banner img {
+    width: 100%;
     border-radius: 10px;
   }
 }
