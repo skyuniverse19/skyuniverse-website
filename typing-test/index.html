@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b55">
+  <meta name="description" content="SkyUniverse Technologies English DEST typing practice portal.">
+  <title>SSC CGL DEST Typing Practice | SkyUniverse Technologies</title>
+  <link rel="icon" href="assets/skyuniverse-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../" aria-label="SkyUniverse Technologies home">
+    <img src="assets/skyuniverse-logo.png" alt="SkyUniverse Technologies logo">
+    <span><strong>SkyUniverse</strong><small>TECHNOLOGIES</small></span>
+  </a>
+  <nav><a href="../">Main Website</a><a class="active" href="./">DEST Typing Test</a></nav>
+</header>
+
+<main>
+  <section class="brand-banner" aria-label="SkyUniverse Technologies promotional banner">
+    <img src="assets/skyuniverse-promo-banner.png" alt="SkyUniverse Technologies — School and Coaching Systems, Fee and Attendance Management, Custom Web and App Solutions">
+  </section>
+
+  <section class="hero">
+    <div class="eyebrow">SKYUNIVERSE ONLINE TOOLS</div>
+    <h1>SSC CGL Mains <span>DEST</span><br>Typing Practice</h1>
+    <p>Build speed and accuracy with timed English data-entry practice.</p>
+    <div class="hero-tags"><span>English</span><span>Random passages</span><span>15-minute full test</span></div>
+  </section>
+
+  <section class="test-shell">
+    <div class="test-heading">
+      <div><span class="eyebrow">CHOOSE YOUR SESSION</span><h2>Typing Test</h2></div>
+      <div class="passage-count"><b id="poolCount">30</b><small>Practice passages</small></div>
+    </div>
+
+    <div class="mode-grid" id="modeGrid">
+      <button class="mode-card selected" data-mode="practice"><span class="mode-icon">⌨</span><b>Practice Mode</b><small>Untimed practice</small></button>
+      <button class="mode-card" data-mode="300"><span class="mode-icon">◷</span><b>5 Minutes</b><small>Quick timed test</small></button>
+      <button class="mode-card" data-mode="900"><span class="mode-icon">◴</span><b>15 Minutes</b><small>Full DEST practice</small></button>
+    </div>
+
+    <div class="passage-controls">
+      <label for="passageSelect">Repeat any passage</label>
+      <select id="passageSelect"><option value="">Next passage (automatic)</option></select>
+      <button class="btn secondary" id="loadPassageBtn" type="button">Start / Repeat Selected Passage</button>
+      <button class="btn secondary" id="firstPassageBtn" type="button">Restart from Passage 1</button>
+      <button class="btn secondary" id="resumeBtn" type="button" disabled>Resume Saved Session</button>
+      <span class="save-note" id="saveNote">Progress is saved automatically on this browser.</span>
+    </div>
+
+    <div class="test-panel">
+      <div class="test-toolbar">
+        <div><span class="muted-label">PASSAGE</span><strong id="passageTitle">Ready to practise</strong></div>
+        <div class="timer-wrap"><span class="muted-label">TIME LEFT</span><strong id="timer">--:--</strong></div>
+        <div class="progress-wrap"><span class="muted-label">PASSAGE PROGRESS</span><strong id="progressText">0 / 0</strong></div>
+      </div>
+      <div class="passage" id="passage">Choose Practice, 5 Minutes or 15 Minutes, then start the next passage. You can also select any passage above to repeat it.</div>
+      <label class="typing-label" for="typingInput">TYPE THE PASSAGE BELOW</label>
+      <textarea id="typingInput" placeholder="Your typing area will unlock after you start the test..." spellcheck="false" autocapitalize="off" autocomplete="off" disabled></textarea>
+      <div class="action-row">
+        <button class="btn primary" id="startBtn">Start Test</button>
+        <button class="btn secondary" id="resetBtn" disabled>Restart</button>
+        <button class="btn submit-btn" id="submitBtn" disabled>Submit Test</button>
+        <span class="status" id="status">Select a test mode to begin.</span>
+      </div>
+    </div>
+
+    <section class="result-panel hidden" id="resultPanel" aria-live="polite">
+      <div class="result-top"><span class="eyebrow">SESSION COMPLETE</span><h2>Your Typing Result</h2><p id="resultReason">Test completed.</p></div>
+      <div class="result-grid">
+        <div><small>Gross speed</small><b id="grossWpm">0</b><em>WPM (5 key depressions = 1 word)</em></div>
+        <div><small>Net speed</small><b id="netWpm">0</b><em>Practice estimate WPM</em></div>
+        <div><small>Character accuracy</small><b id="accuracy">0%</b><em>Character correctness</em></div>
+        <div><small>Full mistakes</small><b id="fullMistakes">0</b><em>SSC mistake category</em></div>
+        <div><small>Half mistakes</small><b id="halfMistakes">0</b><em>SSC mistake category</em></div>
+        <div><small>Practice error estimate</small><b id="errorPercent">0%</b><em>Not an official SSC formula</em></div>
+        <div><small>Correct characters</small><b id="correctChars">0</b><em>Characters</em></div>
+        <div><small>Incorrect characters</small><b id="wrongChars">0</b><em>Characters</em></div>
+        <div><small>Typed characters</small><b id="typedChars">0</b><em>Characters</em></div>
+      </div>
+      <div class="ssc-score-controls">
+        <label for="categorySelect">Category for normal DEST practice standard</label>
+        <select id="categorySelect">
+          <option value="20">UR — 20% maximum errors</option>
+          <option value="25">OBC / EWS — 25% maximum errors</option>
+          <option value="30">SC / ST / other categories — 30% maximum errors</option>
+        </select>
+        <p id="qualifyingNote">Select category to view a practice-only comparison.</p>
+      </div>
+      <section class="error-review" id="errorReview" aria-live="polite">
+        <h3>Typing Error Review</h3>
+        <p class="error-help"><span class="error-sample">Red</span> = typed error; <span class="expected-sample">green [ ]</span> = expected correction. Review stops at the last character you typed. Normal spaces remain blank; only a space error is labelled <b>[SP]</b>.</p>
+        <div class="error-review-text" id="errorReviewText"></div>
+      </section>
+      <button class="btn primary" id="againBtn">Start Selected Mode</button>
+      <p class="next-mode-hint">You can choose Practice Mode, 5 Minutes or 15 Minutes above and start another session without refreshing this page.</p>
+    </section>
+  </section>
+  <section class="note"><b>Practice notice:</b> This is an independent practice tool, not an official SSC examination or an official SSC scoring system. Passage length is approximate; actual examination instructions and evaluation rules take priority.</section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand"><img src="assets/skyuniverse-logo.png" alt=""><span>SkyUniverse Technologies</span></div>
+  <span class="footer-tagline">Smart Digital Solutions for a Better Future</span>
+  <div class="footer-contact">
+    <strong>Contact &amp; Enquiries</strong>
+    <a href="https://wa.me/917379322002" target="_blank" rel="noopener" aria-label="WhatsApp SkyUniverse Technologies">
+      <span class="contact-icon">✆</span> WhatsApp: +91 73793 22002
+    </a>
+    <a href="mailto:skyuniverse19@gmail.com"><span class="contact-icon">✉</span> Email: skyuniverse19@gmail.com</a>
+  </div>
+  <a class="footer-home" href="../">Back to Main Website ↗</a>
+</footer>
+<script src="passages.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
